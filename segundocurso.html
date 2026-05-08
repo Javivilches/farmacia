@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Segundo Curso</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#edf1ec;
+    min-height:100vh;
+    padding:16px;
+    color:#163d27;
+}
+
+.main{
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+
+    display:flex;
+    flex-direction:column;
+
+    background:
+    linear-gradient(
+        rgba(255,255,255,0.25),
+        rgba(255,255,255,0.25)
+    ),
+    url("fondo.png");
+
+    background-size:cover;
+    background-position:center;
+
+    border-radius:28px;
+
+    padding:28px;
+
+    box-shadow:
+    0 18px 50px rgba(0,0,0,0.06);
+}
+
+.hero{
+    text-align:center;
+    margin-bottom:28px;
+}
+
+.hero h1{
+    font-size:42px;
+    font-weight:800;
+    color:#0b542e;
+    margin-bottom:8px;
+}
+
+.hero p{
+    color:#56635b;
+    font-size:15px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:18px;
+}
+
+.card{
+    background:rgba(255,255,255,0.82);
+
+    border-radius:24px;
+
+    padding:22px;
+
+    text-decoration:none;
+
+    color:inherit;
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(232,236,232,0.85);
+
+    transition:.22s ease;
+
+    box-shadow:
+    0 10px 28px rgba(0,0,0,0.05);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 18px 34px rgba(0,0,0,0.08);
+}
+
+.codigo{
+    font-size:13px;
+    font-weight:700;
+    color:#5b7f67;
+
+    margin-bottom:12px;
+}
+
+.card h2{
+    font-size:21px;
+    line-height:1.3;
+    margin-bottom:16px;
+}
+
+.boton{
+    width:44px;
+    height:44px;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#176937,#79b84f);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:19px;
+
+    margin-top:auto;
+}
+
+.volver{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+
+    margin-top:28px;
+    margin-left:auto;
+
+    padding:14px 20px;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,0.88);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(220,228,220,0.9);
+
+    text-decoration:none;
+
+    color:#12492b;
+
+    font-weight:700;
+
+    font-size:15px;
+
+    box-shadow:
+    0 8px 22px rgba(0,0,0,0.05);
+
+    transition:.2s ease;
+}
+
+.volver:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 14px 28px rgba(0,0,0,0.08);
+}
+
+@media(max-width:700px){
+
+    body{
+        padding:8px;
+    }
+
+    .main{
+        padding:22px 14px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .card h2{
+        font-size:19px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <section class="hero">
+
+        <h1>Segundo Curso</h1>
+
+        <p>
+            Selecciona una asignatura para acceder a sus test.
+        </p>
+
+    </section>
+
+    <section class="cards">
+
+        <a href="primerosauxilios.html" class="card">
+            <div class="codigo">M08</div>
+            <h2>Primeros auxilios</h2>
+            <div class="boton">→</div>
+        </a>
+
+        <a href="dispensacion.html" class="card">
+            <div class="codigo">M09</div>
+            <h2>Dispensación de productos farmacéuticos</h2>
+            <div class="boton">→</div>
+        </a>
+
+        <a href="formulacionmagistral.html" class="card">
+            <div class="codigo">M10</div>
+            <h2>Formulación magistral</h2>
+            <div class="boton">→</div>
+        </a>
+
+        <a href="promocion.html" class="card">
+            <div class="codigo">M11</div>
+            <h2>Promoción de la salud</h2>
+            <div class="boton">→</div>
+        </a>
+
+        <a href="ingles.html" class="card">
+            <div class="codigo">M12</div>
+            <h2>Inglés profesional</h2>
+            <div class="boton">→</div>
+        </a>
+
+        <a href="empleabilidad2.html" class="card">
+            <div class="codigo">M13</div>
+            <h2>Itinerario personal para la empleabilidad II</h2>
+            <div class="boton">→</div>
+        </a>
+
+        <a href="digitalizacion.html" class="card">
+            <div class="codigo">M14</div>
+            <h2>Digitalización aplicada a los sectores productivos</h2>
+            <div class="boton">→</div>
+        </a>
+
+        <a href="sostenibilidad.html" class="card">
+            <div class="codigo">M15</div>
+            <h2>Sostenibilidad aplicada al sistema productivo</h2>
+            <div class="boton">→</div>
+        </a>
+
+        <a href="gestionemocional.html" class="card">
+            <div class="codigo">M16</div>
+            <h2>Ampliación IP1</h2>
+            <div class="boton">→</div>
+        </a>
+
+    </section>
+
+    <a href="index.html" class="volver">
+        ← Volver al inicio
+    </a>
+
+</div>
+
+</body>
+</html>

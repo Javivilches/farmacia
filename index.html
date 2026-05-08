@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>FP Farmacia y Parafarmacia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#edf1ec;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:14px;
+    color:#163d27;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.main{
+    width:100%;
+    max-width:1180px;
+
+    background:
+    linear-gradient(
+        rgba(255,255,255,0.28),
+        rgba(255,255,255,0.28)
+    ),
+    url("fondo.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    border-radius:28px;
+
+    padding:28px 28px 18px;
+
+    position:relative;
+    overflow:hidden;
+
+    box-shadow:
+    0 18px 50px rgba(0,0,0,0.06);
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    z-index:2;
+
+    text-align:center;
+    margin-bottom:26px;
+}
+
+.icono{
+    width:58px;
+    height:58px;
+
+    margin:0 auto 14px;
+
+    border-radius:50%;
+
+    background:rgba(235,244,232,0.92);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    backdrop-filter:blur(6px);
+
+    box-shadow:
+    0 4px 14px rgba(0,0,0,0.04);
+}
+
+.icono span{
+    font-size:24px;
+}
+
+.hero h1{
+    font-size:42px;
+    font-weight:800;
+    letter-spacing:-1.5px;
+    color:#0b542e;
+
+    margin-bottom:8px;
+
+    line-height:1.05;
+
+    text-shadow:
+    0 2px 10px rgba(255,255,255,0.35);
+}
+
+.hero p{
+    font-size:15px;
+    color:#56635b;
+    font-weight:500;
+}
+
+/* CARDS */
+
+.cards{
+    position:relative;
+    z-index:2;
+
+    display:flex;
+    justify-content:center;
+    gap:18px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:22px;
+}
+
+.card{
+    width:290px;
+
+    background:rgba(255,255,255,0.82);
+
+    border-radius:24px;
+
+    padding:20px 20px 22px;
+
+    border:1px solid rgba(232,236,232,0.85);
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+    0 10px 28px rgba(0,0,0,0.05);
+
+    transition:.22s ease;
+
+    text-decoration:none;
+    display:block;
+    color:inherit;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 18px 34px rgba(0,0,0,0.08);
+}
+
+.card-icon{
+    width:66px;
+    height:66px;
+
+    margin:0 auto 16px;
+
+    border-radius:50%;
+
+    background:#edf5ea;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card-icon span{
+    font-size:28px;
+}
+
+.card h2{
+    text-align:center;
+
+    font-size:21px;
+    font-weight:800;
+
+    color:#134d2d;
+
+    margin-bottom:12px;
+}
+
+.card p{
+    text-align:center;
+
+    font-size:14px;
+    line-height:1.7;
+
+    color:#66716a;
+
+    margin-bottom:20px;
+}
+
+.boton{
+    width:46px;
+    height:46px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#176937,#79b84f);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-decoration:none;
+
+    color:white;
+    font-size:20px;
+
+    box-shadow:
+    0 10px 22px rgba(45,121,55,0.20);
+
+    transition:.18s;
+}
+
+.boton:hover{
+    transform:scale(1.06);
+}
+
+/* INFO */
+
+.info{
+    position:relative;
+    z-index:2;
+
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+
+    background:rgba(255,255,255,0.78);
+
+    border-radius:22px;
+
+    padding:18px 20px;
+
+    border:1px solid rgba(214,223,214,0.7);
+
+    backdrop-filter:blur(8px);
+
+    box-shadow:
+    0 8px 24px rgba(0,0,0,0.04);
+}
+
+.info-icon{
+    min-width:62px;
+    width:62px;
+    height:62px;
+
+    border-radius:50%;
+
+    border:3px solid #1f6b3b;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#1f6b3b;
+
+    font-size:28px;
+    font-weight:700;
+}
+
+.info-contenido{
+    flex:1;
+}
+
+.info h3{
+    font-size:20px;
+    margin-bottom:10px;
+    color:#12492b;
+}
+
+.info p{
+    font-size:13px;
+    line-height:1.8;
+    color:#5d6862;
+
+    margin-bottom:5px;
+}
+
+/* FOOTER */
+
+.footer{
+    position:relative;
+    z-index:2;
+
+    margin-top:16px;
+
+    text-align:center;
+
+    font-size:13px;
+    font-weight:600;
+
+    color:#6f7d74;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .main{
+        padding:24px 18px 16px;
+        border-radius:24px;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    .card{
+        width:100%;
+        max-width:420px;
+    }
+
+    .info{
+        flex-direction:column;
+    }
+}
+
+@media(max-width:700px){
+
+    body{
+        padding:8px;
+    }
+
+    .main{
+        padding:22px 14px 16px;
+        background-position:center;
+    }
+
+    .hero{
+        margin-bottom:22px;
+    }
+
+    .icono{
+        width:54px;
+        height:54px;
+    }
+
+    .icono span{
+        font-size:22px;
+    }
+
+    .hero h1{
+        font-size:30px;
+        line-height:1.08;
+    }
+
+    .hero p{
+        font-size:14px;
+        line-height:1.7;
+    }
+
+    .cards{
+        gap:14px;
+        margin-bottom:20px;
+    }
+
+    .card{
+        width:100%;
+        padding:20px 16px;
+        border-radius:22px;
+    }
+
+    .card h2{
+        font-size:20px;
+    }
+
+    .card p{
+        font-size:13px;
+    }
+
+    .boton{
+        width:44px;
+        height:44px;
+        font-size:19px;
+    }
+
+    .info{
+        padding:18px 14px;
+        border-radius:18px;
+    }
+
+    .info-icon{
+        width:56px;
+        height:56px;
+        min-width:56px;
+        font-size:25px;
+    }
+
+    .info h3{
+        font-size:18px;
+    }
+
+    .info p{
+        font-size:12.5px;
+        line-height:1.7;
+    }
+
+    .footer{
+        font-size:12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <section class="hero">
+
+        <div class="icono">
+            <span>🌿</span>
+        </div>
+
+        <h1>FP Farmacia y Parafarmacia</h1>
+
+        <p>
+            Tests tipo examen para practicar todas las asignaturas del grado medio.
+        </p>
+
+    </section>
+
+    <section class="cards">
+
+        <a href="primercurso.html" class="card">
+
+    <div class="card-icon">
+        <span>📖</span>
+    </div>
+
+    <h2>Primer curso</h2>
+
+    <p>
+        Accede a las asignaturas del primer curso y practica con test para reforzar y aprender los contenidos.
+    </p>
+
+    <div class="boton">→</div>
+
+</a>
+
+        <a href="segundocurso.html" class="card">
+
+    <div class="card-icon">
+        <span>📗</span>
+    </div>
+
+    <h2>Segundo curso</h2>
+
+    <p>
+        Accede a las asignaturas del segundo curso y practica con test para reforzar y aprender los contenidos.
+    </p>
+
+    <div class="boton">→</div>
+
+</a>
+
+    </section>
+
+    <section class="info">
+
+        <div class="info-icon">
+            i
+        </div>
+
+        <div class="info-contenido">
+
+            <h3>Información importante</h3>
+
+            <p>
+                Estos test están pensados como herramienta de práctica y aprendizaje.
+            </p>
+
+            <p>
+                Las preguntas reales del examen pueden ser diferentes y no tienen por qué aparecer exactamente igual que aquí.
+            </p>
+
+            <p>
+                La finalidad no es memorizar respuestas, sino practicar de forma continua para reforzar los contenidos y comprender mejor los temas más importantes.
+            </p>
+
+            <p>
+                Cuantos más test se hagan y más dominados estén los conceptos, mayores serán las posibilidades de afrontar el examen con seguridad.
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        🌿 Preparación FP Farmacia y Parafarmacia
+    </div>
+
+</div>
+
+</body>
+</html>

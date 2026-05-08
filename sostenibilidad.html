@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sostenibilidad</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#edf1ec;
+    padding:16px;
+    color:#163d27;
+}
+
+.main{
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+
+    background:
+    linear-gradient(
+        rgba(14,30,18,0.28),
+        rgba(14,30,18,0.28)
+    ),
+    url("fondo-sostenibilidad.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    border-radius:30px;
+
+    padding:30px;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,0.12);
+}
+
+/* HEADER */
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+
+    margin-bottom:34px;
+}
+
+.hero h1{
+    font-size:40px;
+    font-weight:800;
+
+    color:white;
+
+    margin-bottom:8px;
+
+    letter-spacing:-1px;
+
+    text-shadow:
+    0 4px 18px rgba(0,0,0,0.18);
+}
+
+.hero p{
+    font-size:15px;
+    color:rgba(255,255,255,0.92);
+}
+
+.volver{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:14px 22px;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,0.88);
+
+    text-decoration:none;
+
+    color:#12492b;
+
+    font-weight:700;
+
+    font-size:15px;
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+    0 8px 22px rgba(0,0,0,0.08);
+
+    transition:.18s ease;
+}
+
+.volver:hover{
+    transform:translateY(-2px);
+}
+
+/* GRID */
+
+.tests{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(185px,1fr));
+
+    gap:18px;
+}
+
+/* CARD */
+
+.card{
+    background:rgba(255,255,255,0.78);
+
+    border-radius:18px;
+
+    min-height:82px;
+
+    padding:16px 18px;
+
+    text-decoration:none;
+
+    color:inherit;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    transition:.18s ease;
+
+    border:1px solid rgba(255,255,255,0.55);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,0.05);
+}
+
+.card:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 14px 28px rgba(0,0,0,0.10);
+
+    background:rgba(255,255,255,0.90);
+}
+
+/* TIPOS */
+
+.card-ejemplo{
+    background:
+    linear-gradient(
+        135deg,
+        rgba(215,225,233,0.92),
+        rgba(235,241,246,0.90)
+    );
+
+    border:
+    1px solid rgba(166,185,198,0.55);
+}
+
+.card-ejemplo .test-num{
+    color:#51697a;
+}
+
+.card-ejemplo .flecha{
+    background:rgba(255,255,255,0.72);
+    color:#4f6777;
+}
+
+.card-ejemplo:hover{
+    background:
+    linear-gradient(
+        135deg,
+        rgba(224,232,239,0.96),
+        rgba(243,247,250,0.96)
+    );
+}
+
+/* TESTS POR TEMA */
+
+.card-tema{
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,0.82),
+        rgba(244,249,245,0.82)
+    );
+
+    border:
+    1px solid rgba(255,255,255,0.52);
+}
+
+/* TESTS FINALES */
+
+.card-final{
+    background:
+    linear-gradient(
+        135deg,
+        rgba(196,225,202,0.92),
+        rgba(223,241,227,0.90)
+    );
+
+    border:
+    1px solid rgba(92,145,101,0.34);
+}
+
+.card-final .test-num{
+    color:#225b33;
+}
+
+.card-final .flecha{
+    background:rgba(255,255,255,0.70);
+    color:#1f5c31;
+}
+
+.card-final:hover{
+    background:
+    linear-gradient(
+        135deg,
+        rgba(208,233,213,0.96),
+        rgba(232,246,235,0.95)
+    );
+}
+.info{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.test-num{
+    font-size:11px;
+    font-weight:700;
+
+    color:#5f9a68;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+}
+
+.card h2{
+    font-size:15px;
+    font-weight:800;
+
+    line-height:1.3;
+
+    color:#123b24;
+}
+
+.flecha{
+    width:34px;
+    height:34px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.65);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#176937;
+
+    font-size:16px;
+    font-weight:700;
+
+    flex-shrink:0;
+
+    transition:.18s ease;
+}
+
+.card:hover .flecha{
+    background:#176937;
+    color:white;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    body{
+        padding:8px;
+    }
+
+    .main{
+        padding:22px 14px;
+        border-radius:24px;
+    }
+
+    .top{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .tests{
+        grid-template-columns:1fr;
+    }
+
+    .volver{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <div class="top">
+
+        <div class="hero">
+
+            <h1>Sostenibilidad</h1>
+
+            <p>
+                Selecciona el test que quieres realizar.
+            </p>
+
+        </div>
+
+        <a href="segundocurso.html" class="volver">
+            ← Volver
+        </a>
+
+    </div>
+
+    <section class="tests">
+
+        <!-- TEST EJEMPLO -->
+
+        <a href="sostenibilidad-ilerna.html" class="card card-ejemplo">
+            <div class="info">
+                <div class="test-num">EJEMPLO</div>
+                <h2>Test Plataforma Ilerna</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <!-- TEMA 1 -->
+
+        <a href="sostenibilidad-test1.html" class="card card-tema">
+            <div class="info">
+                <div class="test-num">TEMA 1</div>
+                <h2>Test 01</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-test2.html" class="card card-tema">
+            <div class="info">
+                <div class="test-num">TEMA 1</div>
+                <h2>Test 02</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <!-- TEMA 2 -->
+
+        <a href="sostenibilidad-test3.html" class="card card-tema">
+            <div class="info">
+                <div class="test-num">TEMA 2</div>
+                <h2>Test 01</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-test4.html" class="card card-tema">
+            <div class="info">
+                <div class="test-num">TEMA 2</div>
+                <h2>Test 02</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <!-- TEMA 3 -->
+
+        <a href="sostenibilidad-test5.html" class="card card-tema">
+            <div class="info">
+                <div class="test-num">TEMA 3</div>
+                <h2>Test 01</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-test6.html" class="card card-tema">
+            <div class="info">
+                <div class="test-num">TEMA 3</div>
+                <h2>Test 02</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <!-- TEMA 4 -->
+
+        <a href="sostenibilidad-test7.html" class="card card-tema">
+            <div class="info">
+                <div class="test-num">TEMA 4</div>
+                <h2>Test 01</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-test8.html" class="card card-tema">
+            <div class="info">
+                <div class="test-num">TEMA 4</div>
+                <h2>Test 02</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <!-- TEMA 5 -->
+
+        <a href="sostenibilidad-test9.html" class="card card-tema">
+            <div class="info">
+                <div class="test-num">TEMA 5</div>
+                <h2>Test 01</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-test10.html" class="card card-tema">
+            <div class="info">
+                <div class="test-num">TEMA 5</div>
+                <h2>Test 02</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <!-- TESTS FINALES -->
+
+        <a href="sostenibilidad-final1.html" class="card card-final">
+            <div class="info">
+                <div class="test-num">TODOS LOS TEMAS</div>
+                <h2>Test Final 01</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-final2.html" class="card card-final">
+            <div class="info">
+                <div class="test-num">TODOS LOS TEMAS</div>
+                <h2>Test Final 02</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-final3.html" class="card card-final">
+            <div class="info">
+                <div class="test-num">TODOS LOS TEMAS</div>
+                <h2>Test Final 03</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-final4.html" class="card card-final">
+            <div class="info">
+                <div class="test-num">TODOS LOS TEMAS</div>
+                <h2>Test Final 04</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-final5.html" class="card card-final">
+            <div class="info">
+                <div class="test-num">TODOS LOS TEMAS</div>
+                <h2>Test Final 05</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-final6.html" class="card card-final">
+            <div class="info">
+                <div class="test-num">TODOS LOS TEMAS</div>
+                <h2>Test Final 06</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-final7.html" class="card card-final">
+            <div class="info">
+                <div class="test-num">TODOS LOS TEMAS</div>
+                <h2>Test Final 07</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-final8.html" class="card card-final">
+            <div class="info">
+                <div class="test-num">TODOS LOS TEMAS</div>
+                <h2>Test Final 08</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-final9.html" class="card card-final">
+            <div class="info">
+                <div class="test-num">TODOS LOS TEMAS</div>
+                <h2>Test Final 09</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+        <a href="sostenibilidad-final10.html" class="card card-final">
+            <div class="info">
+                <div class="test-num">TODOS LOS TEMAS</div>
+                <h2>Test Final 10</h2>
+            </div>
+            <div class="flecha">→</div>
+        </a>
+
+    </section>
+
+</div>
+
+</body>
+</html>
