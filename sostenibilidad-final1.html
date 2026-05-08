@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Final 01</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f4f7f2;
+    padding:16px;
+    color:#163d27;
+}
+
+.main{
+    width:100%;
+    max-width:1000px;
+    margin:auto;
+
+    background:
+    linear-gradient(
+        rgba(14,28,18,0.14),
+        rgba(14,28,18,0.14)
+    ),
+    url("fondo-sostenibilidad.png");
+
+    background-size:110%;
+    background-position:center top;
+    background-repeat:no-repeat;
+
+    border-radius:34px;
+
+    padding:34px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,0.12);
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    margin-bottom:34px;
+}
+
+.hero h1{
+    font-size:38px;
+    font-weight:800;
+    color:white;
+    margin-bottom:8px;
+    letter-spacing:-1px;
+    text-shadow:0 4px 18px rgba(0,0,0,0.18);
+}
+
+.hero p{
+    font-size:15px;
+    color:rgba(255,255,255,0.92);
+}
+
+.volver{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 22px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.88);
+    text-decoration:none;
+    color:#12492b;
+    font-weight:700;
+    font-size:15px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 22px rgba(0,0,0,0.08);
+    transition:.18s ease;
+}
+
+.volver:hover{
+    transform:translateY(-2px);
+}
+
+.pregunta{
+    background:rgba(255,255,255,0.68);
+    border-radius:24px;
+    padding:26px;
+    margin-bottom:22px;
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,0.38);
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.06);
+}
+
+.pregunta h3{
+    font-size:18px;
+    line-height:1.6;
+    margin-bottom:22px;
+    color:#133622;
+    font-weight:700;
+}
+
+.opcion{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:16px 18px;
+    margin-bottom:12px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.50);
+    cursor:pointer;
+    transition:.18s ease;
+    border:1px solid rgba(255,255,255,0.32);
+}
+
+.opcion:hover{
+    background:rgba(255,255,255,0.92);
+    transform:translateY(-1px);
+}
+
+.opcion input{
+    margin-top:3px;
+    transform:scale(1.15);
+}
+
+.correcta{
+    background:rgba(175,230,184,0.9) !important;
+    border:1px solid rgba(53,135,68,0.35);
+}
+
+.incorrecta{
+    background:rgba(255,210,210,0.92) !important;
+    border:1px solid rgba(177,63,63,0.25);
+}
+
+.acciones{
+    margin-top:34px;
+    display:flex;
+    justify-content:center;
+}
+
+button{
+    border:none;
+    padding:18px 34px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#176937,#79b84f);
+    color:white;
+    font-size:17px;
+    font-weight:800;
+    letter-spacing:.3px;
+    cursor:pointer;
+    box-shadow:
+    0 14px 34px rgba(45,121,55,0.24);
+    transition:.18s ease;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.resultado{
+    margin-top:34px;
+    text-align:center;
+    font-size:34px;
+    font-weight:800;
+    color:white;
+    text-shadow:0 4px 18px rgba(0,0,0,0.18);
+}
+
+@media(max-width:700px){
+
+    body{
+        padding:8px;
+    }
+
+    .main{
+        padding:22px 14px;
+        border-radius:24px;
+    }
+
+    .top{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .pregunta{
+        padding:18px;
+    }
+
+    .pregunta h3{
+        font-size:15px;
+    }
+
+    .volver{
+        width:100%;
+    }
+
+    button{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <div class="top">
+
+        <div class="hero">
+            <h1>Test Final 01</h1>
+            <p>Test global con preguntas de todos los temas.</p>
+        </div>
+
+        <a href="sostenibilidad.html" class="volver">
+            ← Volver
+        </a>
+
+    </div>
+
+    <form id="test"></form>
+
+    <div class="acciones">
+        <button type="button" onclick="corregir()">
+            Corregir test
+        </button>
+    </div>
+
+    <div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+const preguntas = [
+
+{
+pregunta:"¿Qué significa desarrollo sostenible?",
+opciones:[
+"Crecer económicamente sin límites",
+"Cubrir necesidades actuales sin comprometer las futuras",
+"Reducir únicamente la contaminación",
+"Aumentar el consumo energético"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Cuál es uno de los pilares de la sostenibilidad?",
+opciones:[
+"Dimensión ambiental",
+"Dimensión militar",
+"Dimensión bélica",
+"Dimensión financiera exclusiva"
+],
+correcta:0
+},
+
+{
+pregunta:"¿Qué gas contribuye principalmente al efecto invernadero?",
+opciones:[
+"Oxígeno",
+"Nitrógeno",
+"Dióxido de carbono",
+"Helio"
+],
+correcta:2
+},
+
+{
+pregunta:"¿Cuál es una fuente de energía renovable?",
+opciones:[
+"Carbón",
+"Petróleo",
+"Energía solar",
+"Gas natural"
+],
+correcta:2
+},
+
+{
+pregunta:"¿Qué pretende la economía circular?",
+opciones:[
+"Generar más residuos",
+"Aprovechar recursos y reducir residuos",
+"Incrementar el consumo rápido",
+"Eliminar el reciclaje"
+],
+correcta:1
+},
+
+{
+pregunta:"El reciclaje ayuda principalmente a:",
+opciones:[
+"Aumentar vertederos",
+"Reducir uso de materias primas",
+"Incrementar contaminación",
+"Eliminar energías renovables"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Cuál de estas acciones reduce el consumo de agua?",
+opciones:[
+"Dejar el grifo abierto",
+"Duchas más cortas",
+"Lavar el coche diariamente",
+"Regar a pleno sol"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué significa ODS?",
+opciones:[
+"Objetivos de Desarrollo Sostenible",
+"Organización de Desarrollo Social",
+"Objetivos de Dirección Social",
+"Organización de Desarrollo Sanitario"
+],
+correcta:0
+},
+
+{
+pregunta:"La Agenda 2030 fue impulsada por:",
+opciones:[
+"OMS",
+"Unión Europea",
+"Naciones Unidas",
+"Banco Mundial"
+],
+correcta:2
+},
+
+{
+pregunta:"¿Cuál de estas acciones favorece la movilidad sostenible?",
+opciones:[
+"Usar coche para trayectos cortos",
+"Compartir vehículo",
+"Incrementar vuelos",
+"Usar vehículos contaminantes"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué busca el ODS 13?",
+opciones:[
+"Educación de calidad",
+"Acción por el clima",
+"Hambre cero",
+"Igualdad salarial"
+],
+correcta:1
+},
+
+{
+pregunta:"La biodiversidad hace referencia a:",
+opciones:[
+"Diversidad de ecosistemas y especies",
+"Cantidad de carreteras",
+"Producción industrial",
+"Tipos de energía fósil"
+],
+correcta:0
+},
+
+{
+pregunta:"¿Qué práctica ayuda a reducir emisiones contaminantes?",
+opciones:[
+"Uso excesivo de combustibles fósiles",
+"Uso transporte público",
+"Quema de residuos",
+"Aumento tráfico privado"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Cuál es una consecuencia del cambio climático?",
+opciones:[
+"Descenso nivel del mar",
+"Mayor frecuencia fenómenos extremos",
+"Reducción temperaturas globales",
+"Eliminación sequías"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué recurso natural es renovable?",
+opciones:[
+"Petróleo",
+"Carbón",
+"Energía eólica",
+"Gasolina"
+],
+correcta:2
+},
+
+{
+pregunta:"¿Qué es la huella de carbono?",
+opciones:[
+"Medida contaminación acústica",
+"Cantidad gases efecto invernadero generados",
+"Tipo energía renovable",
+"Indicador económico"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué práctica favorece el consumo responsable?",
+opciones:[
+"Comprar productos innecesarios",
+"Elegir productos duraderos",
+"Usar envases desechables",
+"Incrementar desperdicio"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué pretende el ecodiseño?",
+opciones:[
+"Incrementar residuos",
+"Diseñar productos sostenibles",
+"Reducir calidad productos",
+"Favorecer contaminación"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué acción reduce residuos plásticos?",
+opciones:[
+"Utilizar bolsas reutilizables",
+"Comprar más envases desechables",
+"Usar productos de un solo uso",
+"No reciclar"
+],
+correcta:0
+},
+
+{
+pregunta:"¿Cuál de estas energías es limpia?",
+opciones:[
+"Carbón",
+"Fuel",
+"Solar",
+"Petróleo"
+],
+correcta:2
+},
+
+{
+pregunta:"¿Qué objetivo tiene el reciclaje de vidrio?",
+opciones:[
+"Aumentar residuos",
+"Ahorrar materias primas y energía",
+"Generar contaminación",
+"Incrementar extracción"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué acción contribuye al ahorro energético?",
+opciones:[
+"Mantener luces encendidas",
+"Utilizar bombillas LED",
+"No apagar aparatos",
+"Aumentar consumo eléctrico"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué es la sostenibilidad social?",
+opciones:[
+"Buscar únicamente beneficios económicos",
+"Garantizar bienestar y equidad",
+"Incrementar desigualdad",
+"Eliminar derechos laborales"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué significa reutilizar?",
+opciones:[
+"Tirar productos tras usarlos",
+"Volver a usar productos",
+"Quemar residuos",
+"Comprar siempre nuevo"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué organización impulsa los ODS?",
+opciones:[
+"OTAN",
+"ONU",
+"FIFA",
+"FMI"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué problema genera la deforestación?",
+opciones:[
+"Conservación biodiversidad",
+"Pérdida hábitats naturales",
+"Mejora calidad aire",
+"Incremento bosques"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué práctica es sostenible en alimentación?",
+opciones:[
+"Comprar productos locales",
+"Desperdiciar alimentos",
+"Incrementar plásticos",
+"Consumir sin control"
+],
+correcta:0
+},
+
+{
+pregunta:"¿Qué busca la eficiencia energética?",
+opciones:[
+"Consumir más energía",
+"Aprovechar mejor la energía",
+"Incrementar emisiones",
+"Usar solo petróleo"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué acción favorece el ODS de igualdad de género?",
+opciones:[
+"Discriminación salarial",
+"Igualdad oportunidades",
+"Exclusión laboral",
+"Reducción educación femenina"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué residuo debe ir al contenedor azul?",
+opciones:[
+"Vidrio",
+"Papel y cartón",
+"Orgánico",
+"Plástico"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué significa economía lineal?",
+opciones:[
+"Reducir residuos",
+"Producir, usar y tirar",
+"Reutilizar materiales",
+"Reciclar continuamente"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué acción protege la biodiversidad?",
+opciones:[
+"Destruir ecosistemas",
+"Crear áreas protegidas",
+"Aumentar contaminación",
+"Incrementar tala"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué combustible fósil es más contaminante?",
+opciones:[
+"Carbón",
+"Solar",
+"Eólica",
+"Hidráulica"
+],
+correcta:0
+},
+
+{
+pregunta:"¿Qué es el comercio justo?",
+opciones:[
+"Comercio sin derechos laborales",
+"Comercio con condiciones dignas",
+"Comercio ilegal",
+"Comercio exclusivo internacional"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué acción ayuda a combatir el cambio climático?",
+opciones:[
+"Incrementar emisiones",
+"Plantar árboles",
+"Usar más carbón",
+"Eliminar energías renovables"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué aparato suele consumir menos energía?",
+opciones:[
+"Bombilla incandescente",
+"Bombilla LED",
+"Estufa antigua",
+"Halógeno"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué significa reducir en las 3R?",
+opciones:[
+"Generar más residuos",
+"Disminuir consumo y residuos",
+"Aumentar desperdicios",
+"Incrementar producción"
+],
+correcta:1
+},
+
+{
+pregunta:"¿Qué práctica favorece el ahorro de agua?",
+opciones:[
+"Reparar fugas",
+"Dejar grifos abiertos",
+"Regar al mediodía",
+"Usar manguera continuamente"
+],
+correcta:0
+},
+
+{
+pregunta:"¿Qué elemento perjudica la calidad del aire?",
+opciones:[
+"Emisiones contaminantes",
+"Energías renovables",
+"Reforestación",
+"Reciclaje"
+],
+correcta:0
+},
+
+{
+pregunta:"¿Qué finalidad tiene el desarrollo sostenible?",
+opciones:[
+"Garantizar bienestar futuro",
+"Consumir recursos ilimitadamente",
+"Incrementar contaminación",
+"Eliminar energías limpias"
+],
+correcta:0
+}
+
+];
+
+const test = document.getElementById("test");
+
+preguntas.forEach((p,index)=>{
+
+const bloque = document.createElement("div");
+
+bloque.className = "pregunta";
+
+let html = `
+<h3>${index+1}. ${p.pregunta}</h3>
+`;
+
+p.opciones.forEach((op,i)=>{
+
+html += `
+<label class="opcion">
+<input type="radio" name="pregunta${index}" value="${i}">
+<span>${String.fromCharCode(65+i)}) ${op}</span>
+</label>
+`;
+
+});
+
+bloque.innerHTML = html;
+
+test.appendChild(bloque);
+
+});
+
+function corregir(){
+
+let aciertos = 0;
+
+document.querySelectorAll(".pregunta")
+.forEach((preguntaDiv,index)=>{
+
+const seleccionada =
+preguntaDiv.querySelector("input:checked");
+
+const opciones =
+preguntaDiv.querySelectorAll(".opcion");
+
+opciones.forEach(op=>{
+op.classList.remove("correcta","incorrecta");
+});
+
+if(seleccionada){
+
+const valor =
+parseInt(seleccionada.value);
+
+if(valor === preguntas[index].correcta){
+
+seleccionada.closest(".opcion")
+.classList.add("correcta");
+
+aciertos++;
+
+}else{
+
+seleccionada.closest(".opcion")
+.classList.add("incorrecta");
+
+opciones[preguntas[index].correcta]
+.classList.add("correcta");
+}
+
+}else{
+
+opciones[preguntas[index].correcta]
+.classList.add("correcta");
+}
+
+});
+
+const nota =
+((aciertos / preguntas.length) * 10)
+.toFixed(1);
+
+document.getElementById("resultado")
+.innerHTML =
+`${aciertos}/${preguntas.length} · Nota ${nota}`;
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
